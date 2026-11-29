@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "timetrack"
+version = "0.1.0"
+description = "本机时间追踪：记录前台应用，按项目归类，出日/周报表"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ayano" }]
+keywords = ["time-tracking", "macos", "productivity", "cli", "sqlite"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+timetrack = "timetrack.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/AAAAyano206/timetrack"
+Repository = "https://github.com/AAAAyano206/timetrack"
+
+[tool.hatch.build.targets.wheel]
+packages = ["timetrack"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
